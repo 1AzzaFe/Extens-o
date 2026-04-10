@@ -1,0 +1,40 @@
+project:
+  type: book
+  resources:
+    - images/logo_projeto.jpeg
+    - images/python-logo.svg
+    - jogos_exemplos/bingo/**
+
+execute: 
+  freeze: auto
+
+book:
+  title: "Projeto Jussara"
+  subtitle: "Jogos com IA"
+  chapters:
+    - index.qmd
+    - sobre_projeto.qmd
+    - part: "Jogos Exemplos"
+      chapters:
+        - jogos_exemplos/index.qmd
+        - jogos_exemplos/bingo.qmd
+
+license: "CC BY-SA" # Licença recomendada para manter o padrão do professor
+copyright: 
+  holder: "Guilherme Asafe"
+  year: 2026
+
+format:
+  html:
+    theme: sketchy
+    css: style.css
+    include-before-body: _logo.html
+    toc: true
+    toc-depth: 3
+    fontsize: 12pt
+    # --- ADICIONADO PARA CÓDIGOS (Python, C, Java) ---
+    highlight-style: arrow # Estilo de cores elegante
+    code-copy: true        # Botão para copiar o código
+    code-summary: "Ver código" # Esconde blocos longos (se usar code-fold)
+    code-fold: show        # Permite expandir/recolher o código
+    number-sections: false

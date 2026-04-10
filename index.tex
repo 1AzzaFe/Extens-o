@@ -1,0 +1,892 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  portuguese,
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\usepackage{svg}
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathbb K}
+\newcommand{\L}{\mathbb L}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sym}[1]{\operatorname{Sym}(#1)}
+\newcommand{\GLV}[1]{\operatorname{GL}(#1)}
+\newcommand{\SLV}[1]{\operatorname{SL}(#1)}
+\newcommand{\GL}[2]{\operatorname{GL}(#1,#2)}
+\newcommand{\SL}[2]{\operatorname{SL}(#1,#2)}
+\newcommand{\lxor}{\dot\lor}
+\newcommand{\cond}{\Rightarrow}
+\newcommand{\bicond}{\Leftrightarrow}
+\newcommand{\mdc}[2]{\operatorname{mdc}(#1,#2)}
+\newcommand{\grau}[1]{\operatorname{grau}(#1)}
+\newcommand{\real}[1]{\mathfrak R(#1)}
+\newcommand{\imag}[1]{\mathfrak I(#1)}
+\newcommand{\argz}[1]{\mbox{arg}(#1)}\DeclareMathOperator{\sen}{sen}\newcommand{\cis}[1]{\cos #1+i\sen #1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\aut}[1]{\textrm{Aut}(#1)}
+\newcommand{\fix}[1]{\textrm{Fix}(#1)}
+\newcommand{\gal}[2]{\textrm{Gal}(#1:#2)}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red},
+  breaklines=true,
+  frame=single
+}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Índice}
+\else
+  \newcommand\contentsname{Índice}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Lista de Figuras}
+\else
+  \newcommand\listfigurename{Lista de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Lista de Tabelas}
+\else
+  \newcommand\listtablename{Lista de Tabelas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabela}
+\else
+  \newcommand\tablename{Tabela}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listagem}
+\newcommand*\listoflistings{\listof{codelisting}{Lista de Listagens}}
+\usepackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
+\theoremstyle{definition}
+\newtheorem{example}{Exemplo}[chapter]
+\theoremstyle{plain}
+\newtheorem{lemma}{Lema}[chapter]
+\theoremstyle{remark}
+\AtBeginDocument{\renewcommand*{\proofname}{Comprovação}}
+\newtheorem*{remark}{Comentário}
+\newtheorem*{solution}{Solução}
+\newtheorem{refremark}{Comentário}[chapter]
+\newtheorem{refsolution}{Solução}[chapter]
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Guilherme Asafe},
+  pdflang={pt},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Guilherme Asafe}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Notas de Aula - Matemática Computacional UFMG}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Índice}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Sobre este site}\label{sobre-este-site}
+\addcontentsline{toc}{chapter}{Sobre este site}
+
+\markboth{Sobre este site}{Sobre este site}
+
+Este portal contém notas de aula de disciplinas do curso de Matemática
+Computacional na \textbf{UFMG}.
+
+\subsection*{Créditos e
+Agradecimentos}\label{cruxe9ditos-e-agradecimentos}
+\addcontentsline{toc}{subsection}{Créditos e Agradecimentos}
+
+\textbf{Autor:} Guilherme Asafe
+
+\textbf{Estrutura e Modelo:} Este site foi desenvolvido com base no
+trabalho e no sistema de notas do \textbf{Professor Csaba Schneider}
+(Departamento de Matemática - UFMG). Deixo aqui meu agradecimento. Mais
+informãções no link: \href{https://schcs.github.io/WP/}{Csaba HomePage}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includesvg[keepaspectratio]{index_files/mediabag/License-CC-BY--SA-4..svg}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+Material disponibilizado sob a licença
+\href{http://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/mediabag/88x31.png}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+\section*{Disciplinas}\label{disciplinas}
+\addcontentsline{toc}{section}{Disciplinas}
+
+\markright{Disciplinas}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{PreCalculo/index.qmd}{Pré Cálculo}
+\item
+  \href{IC_EDP/index.qmd}{IC Equações Diferenciais Parciais}
+\item
+  \href{RedesComp/index.qmd}{Redes de Computadores}
+\end{itemize}
+
+\part{Pré-Cálculo}
+
+Complemento do pré-cálculo.
+
+2026
+
+\textbf{Autor:} Guilherme Asafe
+
+\section*{Licença}\label{licenuxe7a}
+\addcontentsline{toc}{section}{Licença}
+
+\markright{Licença}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includesvg[keepaspectratio]{index_files/mediabag/License-CC-BY--SA-4..svg}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+Material disponibilizado sob a licença
+\href{http://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/mediabag/88x31.png}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+\section*{Apostilas}\label{apostilas}
+\addcontentsline{toc}{section}{Apostilas}
+
+\markright{Apostilas}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{previa_calculo.qmd}{Prévia Cálculo I}
+\end{itemize}
+
+\chapter{Previas de Cálculo Diferencial e
+Integral}\label{previas-de-cuxe1lculo-diferencial-e-integral}
+
+\section{Conjuntos numéricos}\label{conjuntos-numuxe9ricos}
+
+No ensino médio trabalhos com os conjuntos numéricos mais comuns: os
+naturais (\(\mathbb{N}\)), os inteiros (\(\mathbb{Z}\)), os racionais
+(\(\mathbb{Q}\)) e os reais (\(\mathbb{R}\)). A disciplina de Cálculo
+Diferencial e Integral é feito em sobre os reais, nada muda para a
+disciplina de pre-cálculo que será ministrada por mim. Para relembrar,
+os reais contêm os naturais, inteiros e racionais, além dos números
+irracionais (tais como \(\sqrt{2}\) e \(\pi\)).
+
+\begin{align*}
+& \mathbb{N} \subseteq \mathbb{Z} \subseteq \mathbb{Q} \subseteq \mathbb{R}\\
+\end{align*}
+
+Essa informação é importante, pois quando estudamos as propiedades da
+aritmética, podemos partir primeiro dos naturais, depois dos inteiros,
+racionais e finalmente dos reais. Vamos a um exemplo, as potencias de um
+número, vamo tomar o número \(a\) e uma potencia \(n\), reais e
+naturais, respectivamente.
+
+\begin{align*}
+a^n &= a\cdot \ldots \cdot a\\
+\end{align*}
+
+Agora, vejamos para \(n\) sendo um número inteiro. O que você tem que
+pensar, ``Os inteiros já contem os naturais, oque difencia os dois nesse
+caso?'' A resposta é simples, os inteiros contem os números negativos,
+ou seja, para \(n\) sendo um número inteiro negativo, temos:
+
+\begin{align*}
+a^n &= \frac{1}{a}\cdot \ldots \cdot \frac{1}{a}\\
+\end{align*}
+
+Agora, vamos pensar em \(n\) sendo um número racional, ou seja, uma
+fração \(\frac{p}{q}\), onde \(p\) e \(q\) são inteiros e \(q\neq 0\).
+Novamente, o que difere os racionais dos inteiros nesse caso? A resposta
+é simples, os racionais contem as frações. Logo, para \(n=\frac{p}{q}\),
+temos:
+
+\begin{align*}
+a^\frac{p}{q} &=  \left(a^\frac{1}{q}\right)^p \\
+&=  a^\frac{1}{q} \cdot \ldots \cdot a^\frac{1}{q} \\
+&=   \sqrt[q]{a} \cdot \ldots \cdot\sqrt[q]{a} \\
+&= \left(\sqrt[q]{a}\right)^p \\
+\end{align*}
+
+\section{O que é o calculo diferencial e
+integral?}\label{o-que-uxe9-o-calculo-diferencial-e-integral}
+
+Anote isso, e não esqueça, o estudo de cálculo diferencial e integral é
+nada mais que o estudo de funções. Pegue tudo que você aprendeu sobre
+funções no ensino médio, você vai aprofundar as ideias, só isso. Se vocẽ
+não sabe menipular funções, exponeciais, logaritmos, trigonometria, etc.
+Você terá muitos problemas nessa disciplina.
+
+Lendo um documento disponível na internet, acerca do objetivo da
+monitoria de PreCalculo, vi que em 2018, um curso teve 82 porcento de
+seus alunos reprovados. Fica meu conselho, se você não sabe o básico de
+qualquer umas desses tópicos que o curso de PreCalculo oferece, estude,
+muitoo.
+
+Vamos a alguns exemplos do uso de cálcula diferencial e integral. Meu
+objetivo aqui é te familiarizar com o que você verá na disciplina, não
+se preocupe com os detalhes, apenas entenda o conceito, e tente se
+lembrar do conteúdo do ensino médio.
+
+\section{Exemplos de Cálculo e Ensino
+Médio}\label{exemplos-de-cuxe1lculo-e-ensino-muxe9dio}
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+Seja uma função \(f(x) = mx + b\), onde \(m\) e \(b\) são números reais
+fixos, qual é a taxa de crescimento da função?
+
+\begin{align*}
+\text{Taxa de crescimento} &= \frac{f(x_1) - f(x_1)}{x_2 - x_1} \\
+\end{align*}
+
+Na verdade, a taxa de crescimento é \(m\). Se o professor de vocẽs é
+bom, ele disse que esse valor \(m\) é também a tangente que a curva
+\(f\) forma com o eixo \(x\). Ou seja:
+
+\begin{align*}
+\text{Taxa de crescimento} &= m = \tan{\theta}.\\
+\end{align*}
+
+Evidente que a taxa de crescimento é uma constante.
+
+\end{example}
+
+Guarda esse informção, vou dar outro exemplo e mostra oque o cálculo
+diferencial e integral faz.
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+Agora, imagine uma função quadratica \(f(x) = ax^2 + bx + c\), onde
+\(a\), \(b\) e \(c\) são números reais fixos, e \(a\neq 0\). Qual é a
+taxa de crescimento dessa função? Depende em qual ponto da curva você
+está olhando. Se traçamos retas tangentes a curva, teremos diferentes
+taxas de crescimento. Logo, o nosso \(m\) não é mais uma constante, ele
+dever ser uma função.
+
+Nesse caso, é possível encontrar esse função, que descreve a taxa de
+crescimento em qualquer ponto da curva, usando o cálculo diferencial e
+integral. Chmamos essa função de derivada de \(f\), e escrevemos
+\(f'(x)\). No caso da função quadrática, temos:
+
+\begin{align*}
+f'(x) &= 2ax + b.\\
+\end{align*}
+
+\end{example}
+
+Como eu disse, o estudo vai além do que eu estou passando aqui. Com esse
+resultado, podemos encontrar pontos máximos e mínimos de funções. Segui
+abaixo um teorema simples de provas, o formalismo vou deixar para os
+livros de cálculo.
+
+\begin{theorem}[]\protect\hypertarget{thm-}{}\label{thm-}
+
+Seja \(f(x) = ax^2 + bx + c\), com \(a\), \(b\) e \(c\) números reais
+fixos, e \(a\neq 0\). Se \(x'\) é ponto de máximo ou mínimo de \(f\),
+então \(x' = -\frac{b}{2a}\).
+
+\textbf{Demonstração:} Seja \(f(x) = ax^2 + bx + c\), com \(a\), \(b\) e
+\(c\) números reais fixos, e \(a\neq 0\). A derivada de \(f\) é dada por
+\(f'(x) = 2ax + b\). Se \(x'\) é ponto de máximo ou mínimo de \(f\),
+então \(f'(x') = 0\). Logo, temos: \begin{align*}
+f'(x') &= 0 \\
+2ax' + b &= 0 \\
+2ax' &= -b \\
+x' &= -\frac{b}{2a}.
+\end{align*} \(\square\)
+
+\end{theorem}
+
+Esse resultado sai diretamente da visualização das retas tangentes a
+curva. Olhando para os pontos máxios, a reta tangente é horizontal, ou
+seja, sua inclinação é zero. Trace as retas tangentes a curva, se tiver
+dúvidas. Nesse disciplina, você esboço muito gráficos, então se acostume
+a fazer isso.
+
+\begin{lemma}[]\protect\hypertarget{lem-}{}\label{lem-}
+
+(exercicio) Seja \(f(x) = ax^2 + bx + c\), com \(a\), \(b\) e \(c\)
+números reais fixos, e \(a\neq 0\). Mostra que o pontos de máximo ou
+mínimo de \(f\) é dado por \(\frac{\Delta}{4a}\). Dica: use o resultado
+do teorema anterior. \(\square\)
+
+\end{lemma}
+
+Bom, isso é seu ensino médio, ou oque deveria ser dele. Entendo a
+descrepancia entre o ensino público e privado, mas se você está aqui na
+UFMG, é porque você tem condições de aprender isso. Finalizamos aqui
+oque pode ser seu conteúdo de derivadas em cálculo. Formalismo a gente
+deixa para os livros de cálculo e pros seus professores.
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+Vamos tomar a função \(f(x) = \frac{1}{x}\), onde \(x\) é um número real
+positivo. Sabemos que \(x = 0\) não esta bem definido para a função.
+Maa, qual o comportamento da função quando \(x\) se aproxima de \(0\)?
+Vamos fazer uma tebela de valores tomando valores de x cada vez mais
+próximos de \(0\).
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(x\) (se aproxima de \(0\)) & \(f(x) = \frac{1}{x}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(1\) \\
+\(0,1 = 10^{-1}\) & \(10\) \\
+\(0,01 = 10^{-2}\) & \(100\) \\
+\(0,001 = 10^{-3}\) & \(1.000\) \\
+\(0,0001 = 10^{-4}\) & \(10.000\) \\
+\(0,000001 = 10^{-6}\) & \(1.000.000\) \\
+\end{longtable}
+
+Note que, à medida que o denominador \(x\) fica menor, o valor da fração
+cresce sem limites. Na linguagem do Cálculo, dizemos que:
+\[\lim_{x \to 0^+} \frac{1}{x} = +\infty\] A medida em que \(x\) se
+aproxima de \(0\) pela direita, o valor da função cresce sem limites.
+Veja o gráfico da função para entender melhor.
+
+\end{example}
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+Agora, vamos pegar a função \(f(x) = \frac{1}{x}\), e aumentar o valor o
+máxio que conseguir. Vamos usar a tabela novamente.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(x\) (aumentando) & \(f(x) = \frac{1}{x}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(1\) \\
+\(10\) & \(0,1\) \\
+\(100\) & \(0,01\) \\
+\(1.000\) & \(0,001\) \\
+\(10.000\) & \(0,0001\) \\
+\(1.000.000\) & \(0,000001\) \\
+\end{longtable}
+
+À medida que \(x\) aumenta, o valor de \(f(x)\) se aproxima de zero,
+embora nunca chegue a ser exatamente zero. No Cálculo, escrevemos:
+\[\lim_{x \to +\infty} \frac{1}{x} = 0\] O limite da função quando \(x\)
+tende ao infinito é zero. Olhe o gráfico da função para entender melhor.
+
+\end{example}
+
+Agora, vamos mostrar outra função, onde aparentemente um valor do
+domínio não está definido, mas na verdade está.
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+Pegue a função \(f(x) = \frac{x^2 -1}{x-1}\). O valor de \(f(1)\) não
+está definido, pois o denominador fica zero. Mentira, pela propiedade de
+fatoração, temos: \begin{align*}
+f(x) &= \frac{x^2 -1}{x-1} \\
+&= \frac{(x-1)(x+1)}{x-1} \\
+&= x + 1.\\
+\end{align*}
+
+Ou seja, para qualquer valor de \(x\) diferente de \(1\), a função é
+igual a \(x+1\). E o que acontece quando \(x\) se aproxima de \(1\)?
+Vamos fazer uma tabela de valores.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(x\) (se aproxima de \(1\)) & \(f(x) = \frac{x^2 -1}{x-1}\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0,9\) & \(1,9\) \\
+\(0,99\) & \(1,99\) \\
+\(0,999\) & \(1,999\) \\
+\(1,1\) & \(2,1\) \\
+\(1,01\) & \(2,01\) \\
+\(1,001\) & \(2,001\) \\
+\end{longtable}
+
+Note que, à medida que \(x\) se aproxima de \(1\), o valor da função se
+aproxima de \(2\). No Cálculo, escrevemos:
+\[\lim_{x \to 1} \frac{x^2 -1}{x-1} = 2\] O limite da função quando
+\(x\) tende a \(1\) é \(2\). Veja o gráfico da função para entender
+melhor. Dúvida? Olha a tebela ai:
+
+\end{example}
+
+Isso é um gostinho de limites, vocẽ vai ver que da definição de derivada
+parte primeiro do estudo de limites.
+
+Uma curiosidade, o número de euler pode ser definido como o seguinte
+limite:
+
+\begin{example}[]\protect\hypertarget{exm-prop-simple}{}\label{exm-prop-simple}
+
+\[e = \lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n.\]. Dúvida?
+Veja a tebela ai:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(n\) (aumentando) & \(\left(1 + \frac{1}{n}\right)^n\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(1\) & \(2\) \\
+\(10\) & \(2,59374\) \\
+\(100\) & \(2,70481\) \\
+\(1.000\) & \(2,71692\) \\
+\(10.000\) & \(2,71815\) \\
+\(1.000.000\) & \(2,71828\) \\
+\end{longtable}
+
+Legal demais kkk.
+
+\end{example}
+
+Pesado? Relaxa, isso aqui é uma apresentação. Limites e derivadas são
+metarde da disciplina, então não ligue se não entender.
+
+\part{Iniciação Científica EDP's}
+
+Resumo de Iniciação Científica em Equações Diferenciais Parciais.
+
+2026
+
+\textbf{Autor:} Guilherme Asafe
+
+\section*{Licença}\label{licenuxe7a-1}
+\addcontentsline{toc}{section}{Licença}
+
+\markright{Licença}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includesvg[keepaspectratio]{index_files/mediabag/License-CC-BY--SA-4..svg}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+Material disponibilizado sob a licença
+\href{http://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/mediabag/88x31.png}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+\section*{Apostilas}\label{apostilas-1}
+\addcontentsline{toc}{section}{Apostilas}
+
+\markright{Apostilas}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{SobreAIniciacao.qmd}{Sobre a Iniciação Científica}
+\end{itemize}
+
+\chapter{Sobre a Iniciação
+Científica}\label{sobre-a-iniciauxe7uxe3o-cientuxedfica}
+
+\section*{Orientação}\label{orientauxe7uxe3o}
+\addcontentsline{toc}{section}{Orientação}
+
+\markright{Orientação}
+
+Minha orientadora foi a Jussara de Matos Moreira. Sua área de pesquisa é
+em Equações Diferenciais Parciais (EDP's). As reuniões tinham uma
+frequência semanal, onde eu com meus demais colegas apresentavamos sobre
+o capítulo do livro indicado, Strauss.
+
+\section*{Tópicos Abordados}\label{tuxf3picos-abordados}
+\addcontentsline{toc}{section}{Tópicos Abordados}
+
+\markright{Tópicos Abordados}
+
+Foram poucas apresentações devido a quantidade de alunos no grupo, mas
+deixo aqui o conteúdo que mais abordei. Se trata des classifcações das
+equações diferenciais parciais.
+
+Com a equação geral das cônicas, podemos classificar as equações
+diferenciais parciais de segunda ordem como elípticas, parabólicas ou
+hiperbólicas. Essa ideia vem das cônicas, onde a classificação é feita
+com base no discriminante da equação.
+
+\part{Redes de Computadores}
+
+Estudo de Redes de Computadores.
+
+2026
+
+\textbf{Autor:} Guilherme Asafe
+
+\section*{Licença}\label{licenuxe7a-2}
+\addcontentsline{toc}{section}{Licença}
+
+\markright{Licença}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includesvg[keepaspectratio]{index_files/mediabag/License-CC-BY--SA-4..svg}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+Material disponibilizado sob a licença
+\href{http://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{index_files/mediabag/88x31.png}}
+
+}
+
+\caption{CC BY-SA 4.0}
+
+\end{figure}%
+
+\section*{Apostilas}\label{apostilas-2}
+\addcontentsline{toc}{section}{Apostilas}
+
+\markright{Apostilas}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{FundamentosRedes.qmd}{Redes de Computadores}
+\end{itemize}
+
+\chapter{Fundamentos de Redes de
+Computadores}\label{fundamentos-de-redes-de-computadores}
+
+\section{Resumo Geral e
+Importância}\label{resumo-geral-e-importuxe2ncia}
+
+O estudo contém a base da comunicação de dados e a aplicação que torna
+possível a comunicação entre computadores. Para o estudo voltado a
+cibersegurança, os seguintes tópicos são de extrema importância:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Exploração na falha das aplicações ou protocolos de rede são bastante
+  explorados.
+\item
+  A implementação de sistema distribuídos (DNS), importante para
+  entender o modelo Cliente-Servidor.
+\item
+  Saber difenciar modelo OSI e TCP/IP, os fluxo de uma requisição, ou
+  seja, o caminho que um pacote percorre para chegar ao destino e como
+  codificar um pacote (socket).
+\end{enumerate}
+
+\section{Fundamentos de Redes (Modelo e
+Fluxo)}\label{fundamentos-de-redes-modelo-e-fluxo}
+
+Redes são sistemas que únificam dispositivos que compartilham dados.
+Esse compartilhamento só é possível a partir de protocolos. Nosso estudo
+é baseado no modelo TCP/IP, que é dividido em 4 camadas, 5 camadas.
+
+A comunição é feita com a ideia de encapsulamento, ou seja, cada camada
+tem uma função específica e é responsável por adicionar informações ao
+pacote. você está definindo quem pode ver ou mexer naquele dado.
+
+\subsection{Pontos Chave:}\label{pontos-chave}
+
+\begin{itemize}
+\item
+  Protocolo: Conjunto de regras que governam a comunicação.
+\item
+  Host (Sistema Final): Computadores, dispositivos mobiles, servidores,
+  Dispositivos IoT.
+\item
+  Comutação de Pacotes: Dados são fragmentados em outros menores.
+\end{itemize}
+
+\subsection{Exemplos de Hardware}\label{exemplos-de-hardware}
+
+\begin{itemize}
+\tightlist
+\item
+  Roteadores: Dispositivo que encaminha pacotes entre redes. Escolhe o
+  endereço IP de destino. Passa por outros
+\end{itemize}
+
+\subsection{Exemplos de Software}\label{exemplos-de-software}
+
+\begin{itemize}
+\tightlist
+\item
+  Strack TCP/IP do Sistema Operacional: A nível do Kernel, processa os
+  bits (pacotes), retira cabeçalhos (desencapsulamento) -\textgreater{}
+  Cada camada recebe seu respctivo pacote.
+\end{itemize}
+
+\subsection{Implementação em C}\label{implementauxe7uxe3o-em-c}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// Definindo a estrutura de endereço para uma conexão}
+\KeywordTok{struct}\NormalTok{ sockaddr\_in server\_addr}\OperatorTok{;}
+
+\NormalTok{server\_addr}\OperatorTok{.}\NormalTok{sin\_family }\OperatorTok{=}\NormalTok{ AF\_INET}\OperatorTok{;}          \CommentTok{// IPv4}
+\NormalTok{server\_addr}\OperatorTok{.}\NormalTok{sin\_port }\OperatorTok{=}\NormalTok{ htons}\OperatorTok{(}\DecValTok{8080}\OperatorTok{);}        \CommentTok{// Porta do serviço (em Network Byte Order)}
+\NormalTok{server\_addr}\OperatorTok{.}\NormalTok{sin\_addr}\OperatorTok{.}\NormalTok{s\_addr }\OperatorTok{=}\NormalTok{ INADDR\_ANY}\OperatorTok{;}  \CommentTok{// Aceita conexões em qualquer interface de rede}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Modelo OSI vs TCP/IP}\label{modelo-osi-vs-tcpip}
+
+
+
+
+\end{document}

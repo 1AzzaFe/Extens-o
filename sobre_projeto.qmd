@@ -1,0 +1,25 @@
+---
+title: "Sobre o Projeto"
+number-sections: false
+lang: pt
+---
+
+![](images/logo_projeto.jpeg){fig-align="center" width="150"}
+
+## Equipe e Propósito
+
+**Orientadora do Projeto:** Jussara de Matos Moreira  
+**Participantes:** Thalles, Jackson, Guilherme  
+
+O projeto tem como princípio auxiliar os alunos do ensino fundamental e médio através de aulas que promovem uma maior interação com os estudantes. Acreditamos que a tecnologia e a gamificação são ferramentas poderosas para tornar o aprendizado mais dinâmico, inclusivo e eficiente.
+
+## Escolas Parceiras
+
+Temos o orgulho de aplicar nossa metodologia e testar nossas ferramentas em parceria com as seguintes instituições e turmas:
+
+- **Escola Estadual Machado de Assis**
+  - Turmas: 8º Ano A, 9º Ano B
+- **Colégio Municipal Monteiro Lobato**
+  - Turmas: 1º Ano do Ensino Médio, 2º Ano (Turma C)
+- **Instituto de Educação Cora Coralina**
+  - Turmas: 7º Ano A, 3º Ano do Ensino Médio

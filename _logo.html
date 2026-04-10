@@ -1,0 +1,29 @@
+<div class="site-logo">
+  <img src="/images/logo_projeto.jpeg" alt="Logo Matemática Inclusão Social" width="80" height="80" style="border-radius: 50%;">
+</div>
+
+<!-- Botão toggle animações -->
+<button id="anim-toggle" class="anim-toggle active" title="Desativar animações" aria-label="Toggle animações">
+  <span class="anim-icon"></span>
+  <span class="anim-label">move</span>
+</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn = document.getElementById('anim-toggle');
+    if (!btn) return;
+    // Restaurar estado salvo
+    var saved = localStorage.getItem('anim-enabled');
+    if (saved === 'false') {
+      document.body.classList.add('no-anim');
+      btn.classList.remove('active');
+      btn.title = 'Ativar animações';
+    }
+    btn.addEventListener('click', function() {
+      var isActive = btn.classList.toggle('active');
+      document.body.classList.toggle('no-anim', !isActive);
+      btn.title = isActive ? 'Desativar animações' : 'Ativar animações';
+      localStorage.setItem('anim-enabled', isActive);
+    });
+  });
+</script>

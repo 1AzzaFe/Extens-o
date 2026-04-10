@@ -1,0 +1,19 @@
+---
+title: "Bingo de Números Primos"
+number-sections: false
+lang: pt
+---
+
+## 🔢 Bingo de Números Primos {.unnumbered}
+
+Neste jogo, você deve identificar e marcar os **números primos** que aparecerem na sua cartela.
+Jogue contra a IA em três níveis de dificuldade e teste suas habilidades matemáticas!
+
+```{=html}
+<iframe src="bingo/index.html" 
+  style="width:100%; height:85vh; border:none; border-radius:16px; box-shadow:0 4px 24px rgba(0,0,0,0.15);"
+  loading="lazy"
+  allow="autoplay"
+  title="Bingo de Números Primos">
+</iframe>
+```

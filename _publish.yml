@@ -1,0 +1,4 @@
+- source: project
+  netlify:
+    - id: 4772ae85-79ac-4a7a-b1cc-21e801d63743
+      url: https://spontaneous-puppy-ccabc2.netlify.app

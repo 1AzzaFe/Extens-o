@@ -1,0 +1,11 @@
+---
+title: "Jogos Exemplos"
+number-sections: false
+lang: pt
+---
+
+## 🎮 Jogos {.unnumbered}
+
+Jogos exemplos para a plataforma.
+
+- [Bingo de Números Primos](bingo.qmd) — Aprenda e pratique a identificação de números primos jogando Bingo contra a IA!

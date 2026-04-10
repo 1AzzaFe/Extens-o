@@ -1,0 +1,408 @@
+header {
+  background-color: #f5f5f5; 
+  color: #333;  
+  padding: 10px; 
+  font-size: 16px; 
+  text-align: center; 
+}
+
+.site-logo {
+  text-align: center;
+  padding: 1.2rem 0 0.5rem;
+}
+
+.site-logo img {
+  height: 60px;
+  opacity: 0.65;
+}
+
+.sidebar-logo {
+  max-height: 50px;
+  opacity: 0.8;
+}
+
+pre {
+	font-family: monospace;
+  white-space: pre-wrap;	
+}
+
+.code {
+	border: 3px outset grey;
+	background-color: #f2f2f2;
+	padding: 5px;
+	font-family: monospace;
+  white-space: pre-wrap;
+	display: block;
+}
+
+.theorem.theorem {
+  border: 3px outset hotpink;
+  background-color: #fff2e6;
+	padding: 5px;
+}
+
+/* ── Animação: bolinha orbitando o título ── */
+.quarto-title h1.title {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+
+.quarto-title h1.title::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #555;
+  border-radius: 50%;
+  /* Caminho retangular ao redor da borda */
+  offset-path: polygon(
+    0% 0%, 100% 0%, 100% 100%, 0% 100%
+  );
+  offset-rotate: 0deg;
+  animation: orbit 6.4s linear infinite;
+  /* Centralizar a bolinha na borda */
+  translate: -4px -4px;
+}
+
+/* Probabilidade: copas ♥ no lugar da bolinha */
+body.section-probabilidade .quarto-title h1.title::after {
+  content: "♥";
+  background: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  line-height: 1;
+  color: #c0392b;
+  translate: -7px -7px;
+}
+
+/* Algoritmos: símbolo C++ roxo */
+body.section-algoritmos .quarto-title h1.title::after {
+  content: "";
+  background: url(/images/python-logo.svg) no-repeat center/contain;
+  border-radius: 0;
+  width: 16px;
+  height: 16px;
+  translate: -8px -8px;
+}
+
+/* ALC: olho/sol (☀) */
+body.section-alc .quarto-title h1.title::after {
+  content: "☀";
+  background: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  line-height: 1;
+  color: #e67e22;
+  translate: -7px -7px;
+}
+
+/* Álgebra Linear: raio de contradição (↯) estilo LaTeX */
+body.section-algebra .quarto-title h1.title::after {
+  content: "↯";
+  background: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  font-size: 16px;
+  font-family: 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  color: #333;
+  padding: 0;
+  translate: -6px -8px;
+}
+
+@keyframes orbit {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* Desativar animações quando .no-anim está no body */
+body.no-anim .quarto-title h1.title::after {
+  animation: none;
+  opacity: 0;
+}
+
+/* ── Botão toggle de animações ── */
+.anim-toggle {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  z-index: 9999;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.anim-toggle:hover {
+  border-color: rgba(0,0,0,0.45);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+/* Ícone dentro do botão */
+.anim-toggle .anim-icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+/* Estado ativo: bolinha pequena girando */
+.anim-toggle.active .anim-icon::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #555;
+  border-radius: 50%;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  animation: btn-spin 1.5s linear infinite;
+  transform-origin: 50% 8px;
+}
+
+@keyframes btn-spin {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Estado inativo: X */
+.anim-toggle:not(.active) .anim-icon::before,
+.anim-toggle:not(.active) .anim-icon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 14px;
+  background: #999;
+  border-radius: 1px;
+  top: 1px;
+  left: 7px;
+}
+.anim-toggle:not(.active) .anim-icon::before {
+  transform: rotate(45deg);
+}
+.anim-toggle:not(.active) .anim-icon::after {
+  transform: rotate(-45deg);
+}
+
+/* Label "move" que aparece ao lado quando ativo */
+.anim-toggle .anim-label {
+  position: absolute;
+  right: 44px;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  font-family: sans-serif;
+}
+
+.anim-toggle:hover .anim-label {
+  opacity: 1;
+}
+
+.anim-toggle.active .anim-label::after {
+  content: "move";
+}
+
+.anim-toggle:not(.active) .anim-label {
+  display: none;
+}
+
+
+.theorem.theorem[text]:before {
+content: "Teorema (" attr(text) ") ";
+font-weight: bold;
+font-style: normal;
+font-size: 1.5rem;
+}
+
+.theorem.definition {
+  border: 3px outset green;
+	padding: 5px;
+  background-color: #e6ffff;
+}
+
+.theorem.definition[text]:before {
+content: "Defini\00E7\00E3 o (" attr(text) ") ";
+}
+
+/* Callout customizado para Exercícios (callout-tip) */
+div.callout-tip.callout {
+  border-left-color: #00cc00 !important;
+}
+div.callout-tip .callout-header {
+  background-color: rgba(0, 255, 0, 0.300);
+}
+
+/* Callout customizado para Soluções (callout-caution) */
+div.callout-caution.callout {
+  border-left-color: #800080 !important;
+}
+div.callout-caution .callout-header {
+  background-color: rgba(128, 0, 128, 0.300);
+}
+
+.theorem.example {
+  border: 3px outset #00aaff;
+  background-color: #e6f7ff;
+	padding: 5px;
+}
+
+.theorem.example[text]:before {
+content: "Exemplo (" attr(text) ") ";
+}
+
+.theorem.exercise {
+  border: 3px outset #00aaff;
+  background-color: #e6f7ff;
+	padding: 5px;
+}
+.theorem.exercise[text]:before {
+content: "Exemplo (" attr(text) ") ";
+}
+
+
+.theorem.lemma {
+  border: 3px outset hotpink;
+  background-color: #fff2e6;
+	padding: 5px;
+}
+
+.theorem.lemma[text]:before {
+content: "Lema (" attr(text) ") ";
+}
+
+
+.theorem.corollary {
+  border: 3px outset hotpink;
+  background-color: #fff2e6;
+	padding: 5px;
+}
+
+.theorem.corollary[text]:before {
+content: "Corol\00E1 rio (" attr(text) ") ";
+}
+
+.proof {
+  border: 3px outset green;
+	padding: 5px;
+  background-color: #e6ffcc;
+}
+
+.proof[text]:before {
+content: "Demonstra\00E7\00E3 o (" attr(text) ") ";
+}
+
+.theorem.conjecture {
+  border: 3px outset hotpink;
+  background-color: #fff2e6;
+	padding: 5px;
+}
+
+
+
+/* Cores de corpo dos callouts de exercício e solução */
+div.callout-tip .callout-body-container {
+  background-color: rgba(0, 255, 0, 0.100);
+}
+
+div.callout-caution .callout-body-container {
+  background-color: rgba(128, 0, 128, 0.100);
+}
+
+/* Caixa de Teorema (Fundo vermelho escuro sólido minimalista) */
+div.callout-teorema {
+  background-color: rgba(255, 0,  0, 0.300);           /* Vermelho escuro sólido */
+  border: 1px solid rgb(0, 0, 0);         /* Borda vermelho sólida */
+  border-radius: 4px;
+  padding: 1em;
+  margin-top: 1em;
+  margin-bottom: 1em;
+ }
+
+
+
+
+/* ---------- */
+
+
+.sol {
+  border: 3px outset green;
+	padding: 5px;
+  background-color: #e6ffcc;
+}
+
+
+
+/* Responsividade Mobile Geral */
+@media (max-width: 768px) {
+  .quarto-title h1.title {
+    font-size: 1.5rem;
+  }
+  .site-logo img {
+    height: 50px;
+  }
+
+  .anim-toggle {
+    width: 36px;
+    height: 36px;
+    bottom: 0.9rem;
+    right: 0.9rem;
+  }
+
+  .quarto-title h1.title::after {
+    animation: none;
+    opacity: 0.35;
+  }
+
+  .page-columns {
+    display: block;
+  }
+
+  .content {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  iframe {
+    min-height: 70vh !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

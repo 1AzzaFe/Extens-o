@@ -1,0 +1,357 @@
+---
+title: "Bem-vindo ao Projeto Jussara"
+number-sections: false
+lang: pt
+---
+
+## 📅 Agendamento de Atividades {.unnumbered}
+
+Faça o agendamento para levar os jogos educativos do Projeto Jussara para as suas turmas!
+
+Visualize os dias no calendário abaixo. Dias ocupados mostrarão o nome do tutor designado. Dias em **verde** estão disponíveis para novos agendamentos!
+
+```{=html}
+<style>
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+.day-header {
+  font-weight: bold;
+  text-align: center;
+  background-color: var(--bs-light);
+  padding: 5px;
+  border-radius: 5px;
+}
+.day {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+}
+.day.available {
+  background-color: #e8f5e9;
+  border-color: #81c784;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.day.available:hover {
+  background-color: #c8e6c9;
+  transform: scale(1.02);
+}
+.day.occupied {
+  background-color: #ffebee;
+  border-color: #e57373;
+  cursor: not-allowed;
+}
+.day-number {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 5px;
+}
+.day-info {
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+.day-info strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.day.empty {
+  background-color: #f5f5f5;
+  color: #aaa;
+}
+
+/* Modal styles */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: var(--bs-body-bg, white);
+  color: var(--bs-body-color, black);
+  padding: 25px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.modal-content h3 {
+  margin-top: 0;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1em;
+}
+.btn-primary {
+  background: #198754;
+  color: white;
+}
+.btn-primary:hover { background: #157347; }
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+  margin-right: 10px;
+}
+.btn-secondary:hover { background: #5c636a; }
+
+.success-message {
+  display: none;
+  background: #d4edda;
+  color: #155724;
+  padding: 20px;
+  border-radius: 4px;
+  margin-top: 15px;
+  border: 1px solid #c3e6cb;
+}
+</style>
+
+<div class="calendar" id="calendar">
+  <div class="day-header">Dom</div>
+  <div class="day-header">Seg</div>
+  <div class="day-header">Ter</div>
+  <div class="day-header">Qua</div>
+  <div class="day-header">Qui</div>
+  <div class="day-header">Sex</div>
+  <div class="day-header">Sáb</div>
+</div>
+
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-content">
+    <h3>Solicitar Agendamento</h3>
+    <p>Data escolhida: <strong id="selected-date"></strong> de Fevereiro</p>
+    
+    <form id="booking-form" onsubmit="submitBooking(event)">
+      <!-- Honeypot -->
+      <input type="text" name="_honey" style="display:none">
+
+      <div class="form-group">
+        <label for="professor">Nome do Professor</label>
+        <input type="text" id="professor" placeholder="Seu nome completo" required>
+      </div>
+      <div class="form-group">
+        <label for="colegio">Nome do Colégio</label>
+        <input type="text" id="colegio" placeholder="Ex: Escola Estadual Machado de Assis" required>
+      </div>
+      <div class="form-group">
+        <label for="ano">Ano da Turma</label>
+        <input type="text" id="ano" placeholder="Ex: 8º Ano do Ensino Fundamental" required>
+      </div>
+      <div class="form-group">
+        <label for="alunos">Quantidade de Alunos</label>
+        <input type="number" id="alunos" placeholder="Ex: 35" required min="1">
+      </div>
+      <div class="form-group">
+        <label for="jogo">Jogo de Interesse</label>
+        <select id="jogo" required>
+          <option value="">Selecione um jogo...</option>
+          <option value="Bingo de Primos">Bingo de Números Primos</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="info">Informações Adicionais</label>
+        <textarea id="info" placeholder="Ex: Há algum aluno especial (PCD)? Alguma necessidade específica?" rows="2" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em;"></textarea>
+      </div>
+      
+      <div style="text-align: right; margin-top: 25px;">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="btn-submit">Enviar Solicitação</button>
+      </div>
+    </form>
+    
+    <div id="success-message" class="success-message">
+      <h4 style="margin-top:0">✅ Sucesso!</h4>
+      Sua solicitação de agendamento foi enviada e recebida com sucesso!
+      <br><br>
+      A coordenação avaliará o pedido (Colégio, Jogo e Disciplina) e retornará o contato para confirmação da data!
+      <br><br>
+      <div style="text-align: right;">
+        <button class="btn btn-secondary" style="margin-right:0" onclick="closeModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const daysInMonth = 28;
+  const calendarEl = document.getElementById('calendar');
+  
+  // Array de dias ocupados (dia numérico, nome do aluno e horário)
+  const occupiedDays = [
+    { day: 3, student: 'Guilherme', time: '14:00 - 16:00', school: 'Escola Machado de Assis' },
+    { day: 10, student: 'Jackson', time: '09:00 - 11:30', school: 'Colégio Monteiro Lobato' },
+    { day: 19, student: 'Thalles', time: '14:00 - 16:00', school: 'Inst. Cora Coralina' },
+    { day: 26, student: 'Guilherme', time: '09:00 - 11:30', school: 'Escola Machado de Assis' }
+  ];
+  
+  // Array de dias disponíveis para novos agendamentos
+  const availableDays = [5, 12, 17, 24]; 
+  
+  // Fevereiro 2026 começa no domingo
+  for (let i = 1; i <= daysInMonth; i++) {
+    const dayEl = document.createElement('div');
+    dayEl.className = 'day';
+    
+    const numEl = document.createElement('div');
+    numEl.className = 'day-number';
+    numEl.innerText = i;
+    dayEl.appendChild(numEl);
+    
+    const occupiedInfo = occupiedDays.find(d => d.day === i);
+    
+    if (occupiedInfo) {
+      dayEl.classList.add('occupied');
+      dayEl.innerHTML += `
+        <div class="day-info">
+          <strong style="color: #c62828;">❌ Ocupado</strong>
+          ${occupiedInfo.time}<br>
+          <span style="font-size: 0.9em; color: #555;">${occupiedInfo.school}</span><br>
+          <em>Tutor: ${occupiedInfo.student}</em>
+        </div>`;
+    } else if (availableDays.includes(i)) {
+      dayEl.classList.add('available');
+      dayEl.innerHTML += `
+        <div class="day-info">
+          <strong style="color: #2e7d32;">✅ Disponível</strong>
+          <br>Clique para agendar
+        </div>`;
+      dayEl.onclick = () => openModal(i);
+    } else {
+    }
+    
+    calendarEl.appendChild(dayEl);
+  }
+  
+  const modal = document.getElementById('booking-modal');
+  const formDiv = document.getElementById('booking-form');
+  const successDiv = document.getElementById('success-message');
+  
+  function openModal(day) {
+    document.getElementById('selected-date').innerText = day;
+    formDiv.style.display = 'block';
+    successDiv.style.display = 'none';
+    
+    // Limpar o formulário
+    document.getElementById('booking-form').reset();
+    
+    modal.style.display = 'flex';
+  }
+  
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+  
+  async function submitBooking(e) {
+    e.preventDefault();
+
+    const prof = document.getElementById('professor').value;
+    const col = document.getElementById('colegio').value;
+    const ano = document.getElementById('ano').value;
+    const alunos = document.getElementById('alunos').value;
+    const jogo = document.getElementById('jogo').value;
+    const info = document.getElementById('info').value;
+    const honey = document.querySelector('input[name="_honey"]').value;
+    const selectedDate = document.getElementById('selected-date').innerText;
+    
+    if(honey) return; // honeypot caught bot
+    
+    const btnSubmit = document.getElementById('btn-submit');
+    btnSubmit.innerText = "Enviando...";
+    btnSubmit.disabled = true;
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/guilhermeasafemeireles@gmail.com", {
+        method: "POST",
+        headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            _subject: "Novo Agendamento - Projeto Jussara",
+            _template: "table",
+            Data_Desejada: `${selectedDate} de Fevereiro`,
+            Professor: prof,
+            Colegio: col,
+            Ano_da_Turma: ano,
+            Qtd_Alunos: alunos,
+            Jogo_de_Interesse: jogo,
+            Informacoes_Adicionais: info || "Nenhuma"
+        })
+      });
+
+      if(response.ok) {
+        formDiv.style.display = 'none';
+        successDiv.style.display = 'block';
+      } else {
+        alert("Erro ao enviar a solicitação. Tente novamente.");
+      }
+    } catch(err) {
+      alert("Falha na conexão. Verifique sua internet.");
+    } finally {
+      btnSubmit.innerText = "Enviar Solicitação";
+      btnSubmit.disabled = false;
+    }
+  }
+</script>
+```
+
+---
+
+## Sobre o Site {.unnumbered}
+
+Saiba mais sobre a nossa equipe, nosso propósito, como funcionam os jogos educativos e nossas escolas parceiras acessando a página oficial: **[Sobre o Projeto](sobre_projeto.qmd)**.
+
+## O Portal {.unnumbered}
+
+Este portal contém jogos interativos do Projeto Jussara.
+
+### Créditos e Agradecimentos {.unnumbered}
+
+**Autor:** Guilherme Asafe
+
+**Estrutura e Modelo:** Este site foi desenvolvido com base no trabalho e no sistema de notas do **Professor Csaba Schneider** (Departamento de Matemática - UFMG). Deixo aqui meu agradecimento. Mais informações no link: [Csaba GitHub](https://github.com/schcs/AlgebraNotesPt).
+
+---
+
+
+[![CC BY-SA 4.0][cc-by-sa-shield]{fig-align="left"}][cc-by-sa]
+
+Material disponibilizado sob a licença
+[CC BY-SA 4.0][cc-by-sa].
+
+[![CC BY-SA 4.0][cc-by-sa-image]{fig-align="left"}][cc-by-sa]
+
+[cc-by-sa]: http://creativecommons.org/licenses/by-sa/4.0/
+[cc-by-sa-image]: https://licensebuttons.net/l/by-sa/4.0/88x31.png
+[cc-by-sa-shield]: https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg
