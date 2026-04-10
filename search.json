@@ -1,0 +1,95 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Projeto Jussara",
+    "section": "",
+    "text": "📅 Agendamento de Atividades\nFaça o agendamento para levar os jogos educativos do Projeto Jussara para as suas turmas!\nVisualize os dias no calendário abaixo. Dias ocupados mostrarão o nome do tutor designado. Dias em verde estão disponíveis para novos agendamentos!",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Bem-vindo ao Projeto Jussara</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#agendamento-de-atividades",
+    "href": "index.html#agendamento-de-atividades",
+    "title": "Projeto Jussara",
+    "section": "",
+    "text": "Dom\n  Seg\n  Ter\n  Qua\n  Qui\n  Sex\n  Sáb\n\n\n\n  \n    Solicitar Agendamento\n    Data escolhida:  de Fevereiro\n    \n    \n      \n      \n\n      \n        Nome do Professor\n        \n      \n      \n        Nome do Colégio\n        \n      \n      \n        Ano da Turma\n        \n      \n      \n        Quantidade de Alunos\n        \n      \n      \n        Jogo de Interesse\n        \n          Selecione um jogo...\n          Bingo de Números Primos\n        \n      \n      \n        Informações Adicionais\n        \n      \n      \n      \n        Cancelar\n        Enviar Solicitação\n      \n    \n    \n    \n      ✅ Sucesso!\n      Sua solicitação de agendamento foi enviada e recebida com sucesso!\n      \n      A coordenação avaliará o pedido (Colégio, Jogo e Disciplina) e retornará o contato para confirmação da data!\n      \n      \n        Fechar",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Bem-vindo ao Projeto Jussara</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#sobre-o-site",
+    "href": "index.html#sobre-o-site",
+    "title": "Projeto Jussara",
+    "section": "Sobre o Site",
+    "text": "Sobre o Site\nSaiba mais sobre a nossa equipe, nosso propósito, como funcionam os jogos educativos e nossas escolas parceiras acessando a página oficial: Sobre o Projeto.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Bem-vindo ao Projeto Jussara</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#o-portal",
+    "href": "index.html#o-portal",
+    "title": "Projeto Jussara",
+    "section": "O Portal",
+    "text": "O Portal\nEste portal contém jogos interativos do Projeto Jussara.\n\nCréditos e Agradecimentos\nAutor: Guilherme Asafe\nEstrutura e Modelo: Este site foi desenvolvido com base no trabalho e no sistema de notas do Professor Csaba Schneider (Departamento de Matemática - UFMG). Deixo aqui meu agradecimento. Mais informações no link: Csaba GitHub.\n\n\n\n\n\n\n\n\nCC BY-SA 4.0\n\n\nMaterial disponibilizado sob a licença CC BY-SA 4.0.\n\n\n\n\n\n\n\nCC BY-SA 4.0",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Bem-vindo ao Projeto Jussara</span>"
+    ]
+  },
+  {
+    "objectID": "sobre_projeto.html",
+    "href": "sobre_projeto.html",
+    "title": "Sobre o Projeto",
+    "section": "",
+    "text": "Equipe e Propósito\nOrientadora do Projeto: Jussara de Matos Moreira\nParticipantes: Thalles, Jackson, Guilherme\nO projeto tem como princípio auxiliar os alunos do ensino fundamental e médio através de aulas que promovem uma maior interação com os estudantes. Acreditamos que a tecnologia e a gamificação são ferramentas poderosas para tornar o aprendizado mais dinâmico, inclusivo e eficiente.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Sobre o Projeto</span>"
+    ]
+  },
+  {
+    "objectID": "sobre_projeto.html#escolas-parceiras",
+    "href": "sobre_projeto.html#escolas-parceiras",
+    "title": "Sobre o Projeto",
+    "section": "Escolas Parceiras",
+    "text": "Escolas Parceiras\nTemos o orgulho de aplicar nossa metodologia e testar nossas ferramentas em parceria com as seguintes instituições e turmas:\n\nEscola Estadual Machado de Assis\n\nTurmas: 8º Ano A, 9º Ano B\n\nColégio Municipal Monteiro Lobato\n\nTurmas: 1º Ano do Ensino Médio, 2º Ano (Turma C)\n\nInstituto de Educação Cora Coralina\n\nTurmas: 7º Ano A, 3º Ano do Ensino Médio",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Sobre o Projeto</span>"
+    ]
+  },
+  {
+    "objectID": "jogos_exemplos/index.html",
+    "href": "jogos_exemplos/index.html",
+    "title": "Jogos Exemplos",
+    "section": "",
+    "text": "🎮 Jogos\nJogos exemplos para a plataforma.",
+    "crumbs": [
+      "Jogos Exemplos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Jogos Exemplos</span>"
+    ]
+  },
+  {
+    "objectID": "jogos_exemplos/index.html#jogos",
+    "href": "jogos_exemplos/index.html#jogos",
+    "title": "Jogos Exemplos",
+    "section": "",
+    "text": "Bingo de Números Primos — Aprenda e pratique a identificação de números primos jogando Bingo contra a IA!",
+    "crumbs": [
+      "Jogos Exemplos",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Jogos Exemplos</span>"
+    ]
+  },
+  {
+    "objectID": "jogos_exemplos/bingo.html",
+    "href": "jogos_exemplos/bingo.html",
+    "title": "Bingo de Números Primos",
+    "section": "",
+    "text": "🔢 Bingo de Números Primos\nNeste jogo, você deve identificar e marcar os números primos que aparecerem na sua cartela. Jogue contra a IA em três níveis de dificuldade e teste suas habilidades matemáticas!",
+    "crumbs": [
+      "Jogos Exemplos",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Bingo de Números Primos</span>"
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo de Números Primos</title>
+<link rel="stylesheet" href="style.min.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="header-title">🎱 BINGO DE PRIMOS</div>
+    <div class="header-controls">
+      <button class="icon-btn" data-action="theme" title="Theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- ═══ MENU SCREEN ═══ -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-hero">
+      <h1>Bingo de Números Primos</h1>
+      <p>Marque apenas os números primos sorteados!</p>
+      <div class="menu-emojis"><span>2️⃣</span><span>7️⃣</span><span>1️⃣1️⃣</span></div>
+    </div>
+
+    <div class="card ai-settings" id="ai-settings">
+      <div class="card-title">Dificuldade da IA</div>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="easy">Fácil</button>
+        <button class="diff-btn selected" data-diff="medium">Médio</button>
+        <button class="diff-btn" data-diff="hard">Difícil</button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="btn-start">Começar 🎱</button>
+  </section>
+
+  <!-- ═══ GAME SCREEN ═══ -->
+  <section id="screen-game" class="screen">
+    
+    <!-- Caller Area -->
+    <div class="card caller-card">
+      <div class="caller-title">Número Sorteado</div>
+      <div class="caller-number" id="current-number">--</div>
+      <div class="caller-history" id="number-history"></div>
+    </div>
+
+    <!-- Boards Area -->
+    <div class="boards-container">
+      
+      <!-- Player Board -->
+      <div class="card bingo-board-card">
+        <div class="board-header">Sua Cartela</div>
+        <div class="bingo-grid" id="player-grid"></div>
+        <div class="bingo-status" id="player-status">Procurando...</div>
+      </div>
+
+      <!-- AI Board -->
+      <div class="card bingo-board-card">
+        <div class="board-header">Cartela da IA</div>
+        <div class="bingo-grid ai-grid" id="ai-grid"></div>
+        <div class="bingo-status" id="ai-status">Procurando...</div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="game-footer">
+      <button class="footer-btn" id="btn-bingo">BINGO!</button>
+      <button class="footer-btn" data-action="back">🏠 Menu</button>
+    </div>
+  </section>
+
+  <!-- ═══ GAME OVER SCREEN ═══ -->
+  <section id="screen-gameover" class="screen">
+    <div class="gameover-content">
+      <div class="gameover-emoji" id="go-emoji">🏆</div>
+      <div class="gameover-title" id="go-title"></div>
+      <div class="gameover-subtitle" id="go-subtitle"></div>
+      <div class="gameover-btns">
+        <button class="gameover-btn primary" data-action="rematch">Jogar Novamente 🎱</button>
+        <button class="gameover-btn secondary" data-action="back">Voltar ao Menu</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="game.min.js" defer></script>
+</body>
+</html>
